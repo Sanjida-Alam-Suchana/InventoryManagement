@@ -1,0 +1,24 @@
+﻿@model InventoryManagement.Data.Entities.Product
+
+<h1>Edit Product</h1>
+<form asp-action="Edit">
+    <input type="hidden" asp-for="Id" />
+    <!-- Same fields as Create -->
+    <div class="form-group">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Description"></label>
+        <input asp-for="Description" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Price"></label>
+        <input asp-for="Price" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="CurrentStock">Current Stock (View Only)</label>
+        <input asp-for="CurrentStock" class="form-control" readonly /> <!-- Show current stock, but readonly -->
+    </div>
+    <button type="submit" class="btn btn-primary">Update</button>
+</form>

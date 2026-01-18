@@ -1,0 +1,29 @@
+﻿@model InventoryManagement.Data.Entities.PurchaseOrder
+@using InventoryManagement.Data.Entities
+
+<h1>Create Purchase Order</h1>
+<form asp-action="Create">
+    <div class="form-group">
+        <label asp-for="SupplierName"></label>
+        <input asp-for="SupplierName" class="form-control" />
+    </div>
+    <!-- For details: Simple one product for minimal, or use JS for multiple -->
+    <div class="form-group">
+        <label>Product</label>
+        <select name="Details[0].ProductId" class="form-control">
+            @foreach (var product in ViewBag.Products as IEnumerable<Product>)
+            {
+                <option value="@product.Id">@product.Name (Current Stock: @product.CurrentStock)</option>
+            }
+        </select>
+    </div>
+    <div class="form-group">
+        <label>Quantity</label>
+        <input name="Details[0].Quantity" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Price</label>
+        <input name="Details[0].Price" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Create</button>
+</form>
